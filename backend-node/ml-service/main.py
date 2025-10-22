@@ -7,7 +7,6 @@ import os
 
 app = FastAPI()
 
-# 1️⃣ Define input schema FIRST
 class FinancialData(BaseModel):
     totalIncome: float
     totalExpenses: float
@@ -15,7 +14,7 @@ class FinancialData(BaseModel):
     dependents: int
     riskTolerance: str
 
-# 2️⃣ Load trained model
+
 MODEL_PATH = os.path.join("model", "finance_model.pkl")
 if os.path.exists(MODEL_PATH) and os.path.getsize(MODEL_PATH) > 0:
     with open(MODEL_PATH, "rb") as f:
@@ -25,11 +24,11 @@ else:
     model = None
     print("No trained model found. Using dummy predictions.")
 
-# 3️⃣ Prediction endpoint
+
 @app.post("/predict")
 def predict(data: FinancialData):
     if model:
-        # Prepare input as dataframe
+       
         X = pd.DataFrame([{
             "totalIncome": data.totalIncome,
             "totalExpenses": data.totalExpenses,
